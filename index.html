@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ammar Studio | برمجة مواقع وجرافيك ديزاين وهوية بصرية</title>
+  <meta name="description" content="فريق برمجة وجرافيك ديزاين متكامل في مصر: مواقع، منيو إلكتروني QR، لوجوهات، تصميمات سوشيال ميديا، ومساعد تصميم بالذكاء الاصطناعي.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#060e1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ammar Studio | تصميم وبرمجة">
+  <meta property="og:description" content="مواقع إلكترونية، منيو QR، لوجوهات، وهوية بصرية وتصميمات سوشيال ميديا.">
+  <meta name="twitter:card" content="summary">
+
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts (مكتبة ضخمة تضم 30 خط عربي وإنجليزي متنوع) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;900&family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&family=Blaka&family=Cairo:wght@400;600;800;900&family=Changa:wght@400;600;800&family=El+Messiri:wght@400;600;700&family=Gulzar&family=Harmattan:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Katibeh&family=Kufam:wght@500;700;800&family=Lalezar&family=Lateef:wght@400;700&family=Lemonada:wght@400;600;700&family=Mada:wght@400;700;900&family=Marhey:wght@400;600;700&family=Markazi+Text:wght@500;700&family=Mirza:wght@400;700&family=Montserrat:wght@600;800;900&family=Noto+Kufi+Arabic:wght@400;700;900&family=Noto+Naskh+Arabic:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@500;700;900&family=Qahiri&family=Rakkas&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Rubik:wght@400;600;800&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Vibes&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgDark: '#060e1a',
+            cardDark: '#0d1b2e',
+            cardHover: '#132640',
+            accent: '#19d3a2',
+            accent2: '#ffb84d',
+            textMain: '#eef4ff',
+            textMuted: '#9db0cc',
+          },
+          fontFamily: {
+            tajawal: ['Tajawal', 'sans-serif'],
+            lalezar: ['Lalezar', 'cursive'],
+            cairo: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060e1a;
+      --card: #0d1b2e;
+      --ac: #19d3a2;
+      --ac2: #ffb84d;
+      --tx: #eef4ff;
+      --mu: #9db0cc;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--tx);
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060e1a; }
+    ::-webkit-scrollbar-thumb { background: #19d3a255; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #19d3a2; }
+
+    .glass-header {
+      background: rgba(6, 14, 26, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(850px 420px at 50% -5%, rgba(25, 211, 162, 0.24), transparent 70%),
+        radial-gradient(600px 340px at 85% 25%, rgba(255, 184, 77, 0.14), transparent 65%),
+        radial-gradient(500px 300px at 15% 35%, rgba(99, 102, 241, 0.14), transparent 65%);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #19d3a2 0%, #38bdf8 50%, #ffb84d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shineText 5s linear infinite;
+    }
+
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-badge { animation: floatSlow 4s ease-in-out infinite; }
+    .float-badge-delay { animation: floatSlow 4.5s ease-in-out 1.5s infinite; }
+
+    .card-base {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-base:hover {
+      border-color: rgba(25, 211, 162, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px -10px rgba(25, 211, 162, 0.2);
+    }
+
+    /* AI Typing Animation */
+    .dot-flashing {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 5px;
+      background-color: #19d3a2;
+      animation: dot-flashing 1s infinite linear alternate;
+      animation-delay: 0.5s;
+    }
+    .dot-flashing::before, .dot-flashing::after {
+      content: "";
+      display: inline-block;
+      position: absolute;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 5px;
+      background-color: #19d3a2;
+      animation: dot-flashing 1s infinite alternate;
+    }
+    .dot-flashing::before { left: -14px; animation-delay: 0s; }
+    .dot-flashing::after { left: 14px; animation-delay: 1s; }
+
+    @keyframes dot-flashing {
+      0% { background-color: #19d3a2; }
+      50%, 100% { background-color: rgba(25, 211, 162, 0.2); }
+    }
+
+    @keyframes wa-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-float { animation: wa-pulse 2.2s infinite; }
+
+    /* Toast Notification */
+    #toast-box {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-bgDark">
+
+  <!-- Toast Notification (بديل احترافي لـ alert) -->
+  <div id="toast-box" class="fixed bottom-20 right-4 sm:right-6 z-50 translate-y-24 opacity-0 pointer-events-none max-w-sm bg-cardDark border border-accent text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+    <span id="toast-icon" class="text-xl">✅</span>
+    <div class="text-xs sm:text-sm font-bold leading-snug" id="toast-msg">تم النسخ بنجاح!</div>
+  </div>
+
+  <!-- =========================================================
+       STICKY GLASSMORPHISM HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" onclick="playClickSound()" class="font-lalezar text-2xl sm:text-3xl text-accent tracking-wide flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-accent/15 border border-accent/40 grid place-items-center text-lg shadow-inner">✦</span>
+        <span>Ammar Studio</span>
+      </a>
+
+      <!-- Desktop Navigation (مرتبة بنفس تسلسل الصفحة) -->
+      <nav class="hidden lg:flex items-center gap-5 font-bold text-xs xl:text-sm text-textMuted">
+        <a href="#home" onclick="playClickSound()" class="hover:text-white transition">الرئيسية</a>
+        <a href="#offers" onclick="playClickSound()" class="text-accent2 hover:text-white transition font-extrabold flex items-center gap-1">🔥 العروض</a>
+        <a href="#pricing" onclick="playClickSound()" class="hover:text-white transition">الأسعار العادية</a>
+        <a href="#ai-studio" onclick="playClickSound()" class="text-accent hover:text-white transition flex items-center gap-1">✨ مساعد AI</a>
+        <a href="#payment" onclick="playClickSound()" class="hover:text-white transition">💳 طرق الدفع</a>
+        <a href="#fonts" onclick="playClickSound()" class="hover:text-white transition">🔤 الخطوط (30)</a>
+        <a href="#work" onclick="playClickSound()" class="hover:text-white transition">🎨 أعمالنا</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Sound Effects Toggle -->
+        <button id="sound-toggle-btn" onclick="toggleSound()" title="تفعيل/كتم المؤثرات الصوتية" class="p-2.5 rounded-xl bg-cardDark hover:bg-cardHover border border-white/10 text-accent text-sm transition" aria-label="الصوت">
+          🔊
+        </button>
+
+        <!-- Direct WhatsApp CTA -->
+        <button type="button" onclick="openWhatsAppChat('أهلاً Ammar Studio 👋، حابب أستفسر عن خدماتكم وعروضكم.')" class="bg-[#25d366] hover:bg-[#20bd5a] text-bgDark font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-full transition shadow-lg shadow-[#25d366]/20 flex items-center gap-1.5 cursor-pointer">
+          <span>واتساب مباشر</span>
+          <span class="text-base">💬</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2 rounded-xl bg-cardDark border border-white/10 text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cardDark border-b border-white/10 px-6 py-4 space-y-3 font-bold text-sm">
+      <a href="#home" onclick="closeMobileMenu()" class="block text-white py-1">🏠 الواجهة الرئيسية</a>
+      <a href="#offers" onclick="closeMobileMenu()" class="block text-accent2 py-1">🔥 قسم العروض والخصومات</a>
+      <a href="#pricing" onclick="closeMobileMenu()" class="block text-textMuted hover:text-white py-1">💰 الأسعار العادية للخدمات</a>
+      <a href="#ai-studio" onclick="closeMobileMenu()" class="block text-accent py-1">✨ مساعد اقتراحات التصميم</a>
+      <a href="#payment" onclick="closeMobileMenu()" class="block text-textMuted hover:text-white py-1">💳 طرق الدفع المباشرة (إنستا باي / فودافون / أورنج)</a>
+      <a href="#fonts" onclick="closeMobileMenu()" class="block text-textMuted hover:text-white py-1">🔤 مكتبة الخطوط الضخمة (30 خط)</a>
+      <a href="#work" onclick="closeMobileMenu()" class="block text-textMuted hover:text-white py-1">🎨 معرض الأعمال والتصميمات</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block text-textMuted hover:text-white py-1">📞 تواصل معنا</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. HERO SECTION (الواجهة الرئيسية والتعريف بينا)
+  ========================================================== -->
+  <section id="home" class="hero-glow pt-12 pb-16 sm:pt-20 sm:pb-20 px-4 relative overflow-hidden">
+    <!-- Floating Decorative Badges -->
+    <div class="hidden xl:flex float-badge absolute top-20 right-12 bg-cardDark/90 border border-accent/30 px-4 py-2.5 rounded-2xl items-center gap-2.5 shadow-xl">
+      <span class="text-2xl">🎨</span>
+      <div class="text-right">
+        <div class="text-xs font-extrabold text-white">جرافيك وهوية بصرية</div>
+        <div class="text-[11px] text-accent">لوجوهات • سوشيال • مطبوعات</div>
+      </div>
+    </div>
+    <div class="hidden xl:flex float-badge-delay absolute top-28 left-12 bg-cardDark/90 border border-accent2/30 px-4 py-2.5 rounded-2xl items-center gap-2.5 shadow-xl">
+      <span class="text-2xl">💻</span>
+      <div class="text-right">
+        <div class="text-xs font-extrabold text-white">برمجة مواقع ومنيو QR</div>
+        <div class="text-[11px] text-accent2">سرعة • تجاوب مع الموبايل</div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cardDark border border-accent/35 text-accent text-xs sm:text-sm font-extrabold mb-6 shadow-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent animate-ping"></span>
+        <span>أهلاً بيك في Ammar Studio — شريكك الرقمي في مصر 🇪🇬</span>
+      </div>
+
+      <h1 class="font-lalezar text-4xl sm:text-6xl md:text-7xl leading-tight mb-5">
+        نحوّل فكرتك لـ <span class="gradient-text">موقع وتصميم احترافي</span> يخطف العين ويكبّر مبيعاتك
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-textMuted text-base sm:text-lg md:text-xl leading-relaxed mb-8">
+        إحنا فريق متكامل متخصص في <strong class="text-white">تطوير المواقع، المنيو الإلكتروني QR، تصميم اللوجوهات، الهوية البصرية، وإعلانات السوشيال ميديا</strong> للمحلات، الكافيهات، المدرسين، والشركات الناشئة بأعلى جودة وأفضل سعر في مصر.
+      </p>
+
+      <!-- Main Hero CTAs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#offers" onclick="playClickSound()" class="bg-accent2 hover:bg-amber-400 text-bgDark font-extrabold px-7 py-3.5 rounded-full text-base transition shadow-xl shadow-accent2/25 flex items-center gap-2">
+          <span>🔥 استكشف العروض والخصومات</span>
+        </a>
+        <a href="#ai-studio" onclick="playClickSound()" class="bg-accent hover:bg-emerald-400 text-bgDark font-extrabold px-7 py-3.5 rounded-full text-base transition shadow-xl shadow-accent/25 flex items-center gap-2">
+          <span>✨ اكتشف اقتراحات التصميم</span>
+        </a>
+        <button type="button" onclick="openWhatsAppChat('أهلاً Ammar Studio 👋، حابب أبدأ مشروع جديد معاكم.')" class="bg-cardDark hover:bg-cardHover text-white border border-white/15 font-extrabold px-6 py-3.5 rounded-full text-base transition flex items-center gap-2 cursor-pointer">
+          <span>كلمنا واتساب</span>
+          <span>💬</span>
+        </button>
+      </div>
+
+      <!-- Trust & Key Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-14 pt-8 border-t border-white/10">
+        <div class="bg-cardDark/75 rounded-2xl p-4 border border-white/5 hover:border-accent/30 transition">
+          <b class="block font-lalezar text-3xl sm:text-4xl text-accent2">٥٠٪</b>
+          <span class="text-xs sm:text-sm text-textMuted font-bold">مقدم والباقي عند التسليم</span>
+        </div>
+        <div class="bg-cardDark/75 rounded-2xl p-4 border border-white/5 hover:border-accent/30 transition">
+          <b class="block font-lalezar text-3xl sm:text-4xl text-accent">٢٤/٧</b>
+          <span class="text-xs sm:text-sm text-textMuted font-bold">دعم ورد فوري على واتساب</span>
+        </div>
+        <div class="bg-cardDark/75 rounded-2xl p-4 border border-white/5 hover:border-accent/30 transition">
+          <b class="block font-lalezar text-3xl sm:text-4xl text-accent2">+30</b>
+          <span class="text-xs sm:text-sm text-textMuted font-bold">خط عربي وإنجليزي متاح</span>
+        </div>
+        <div class="bg-cardDark/75 rounded-2xl p-4 border border-white/5 hover:border-accent/30 transition">
+          <b class="block font-lalezar text-3xl sm:text-4xl text-accent">+18</b>
+          <span class="text-xs sm:text-sm text-textMuted font-bold">نموذج تصميم وموقع جاهز</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. OFFERS & COMBOS SECTION (قسم العروض والخصومات)
+  ========================================================== -->
+  <section id="offers" class="py-16 px-4 bg-gradient-to-b from-cardDark/40 via-bgDark to-cardDark/30 border-y border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-accent2/15 text-accent2 text-xs font-extrabold border border-accent2/30 mb-2">
+          <span>🔥</span> وفر فلوسك مع باقات التوفير المجمعة
+        </span>
+        <h2 class="font-lalezar text-3xl sm:text-5xl text-white">قسم العروض والخصومات (كومبو) 💸</h2>
+        <p class="text-textMuted text-sm sm:text-base mt-2">
+          جمعنالك أهم الخدمات اللي بيزنسك بيحتاجها مع بعض وعملنالك عليهم خصومات فورية من <span class="text-accent font-extrabold">50 لـ 150 جنيه مصري</span>!
+        </p>
+      </div>
+
+      <!-- Combo Cards Grid -->
+      <div id="combo-packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. STANDARD INDIVIDUAL PRICING SECTION (قسم الأسعار العادية)
+  ========================================================== -->
+  <section id="pricing" class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-accent font-extrabold text-xs sm:text-sm">أسعار واضحة بدون أي مصاريف مخفية</span>
+          <h2 class="font-lalezar text-3xl sm:text-5xl text-white mt-1">الأسعار العادية للخدمات الفردية 📋</h2>
+          <p class="text-textMuted text-sm sm:text-base mt-1">لو محتاج خدمة واحدة بس لبيزنسك، دي قائمة أسعارنا الفردية التنافسية بالجنيه المصري.</p>
+        </div>
+        <a href="#offers" onclick="playClickSound()" class="text-xs sm:text-sm font-extrabold text-accent2 hover:underline">
+          💡 عايز خصم؟ شوف باقات الكومبو فوق ↑
+        </a>
+      </div>
+
+      <div id="single-prices-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. INTERACTIVE AI DESIGN & FONT STUDIO (مساعد الذكاء الاصطناعي)
+  ========================================================== -->
+  <section id="ai-studio" class="py-16 px-4 bg-cardDark/30 border-y border-white/5">
+    <div class="max-w-5xl mx-auto">
+      <div class="rounded-3xl bg-gradient-to-br from-cardDark via-[#0d213d] to-cardDark border border-accent/40 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-accent2/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/15 text-accent text-xs font-extrabold border border-accent/30">
+              <span>🤖</span> Ammar Studio — مساعد اقتراحات التصميم والخطوط
+            </span>
+            <span class="text-xs text-textMuted">اكتب اسم مشروعك وفكرتك لتحصل على اقتراحات مبدئية جاهزة.</span>
+          </div>
+
+          <h2 class="font-lalezar text-3xl sm:text-4xl text-white mb-2">
+            اكتشف تصورًا مبدئيًا لفكرتك واختر خطوطك ✨
+          </h2>
+          <p class="text-textMuted text-sm sm:text-base mb-6">
+            اكتب نوع مشروعك أو التصميم اللي في دماغك (مثلاً: <span class="text-white font-bold">"عايز لوجو لكافيه بخط كوفي وألوان دافئة"</span> أو <span class="text-white font-bold">"بوست سوشيال لبراند ملابس بخط عريض"</span>) وهنطلعلك الفكرة والألوان ومعاينة حية لاسم مشروعك بأفضل الخطوط!
+          </p>
+
+          <!-- Quick Prompt Chips -->
+          <div class="flex flex-wrap gap-2 mb-5">
+            <button type="button" onclick="setAiPrompt('عايز لوجو وهوية بصرية لكافيه ومحمصة قهوة بخط عربي أصيل وألوان دافئة')" class="text-xs bg-bgDark/80 hover:bg-accent hover:text-bgDark text-textMuted border border-white/10 px-3 py-1.5 rounded-full transition font-bold cursor-pointer">
+              ☕ لوجو كافيه بخط أصيل
+            </button>
+            <button type="button" onclick="setAiPrompt('تصميم بوست سوشيال ميديا لبراند ملابس شبابي بخط عريض وجريء')" class="text-xs bg-bgDark/80 hover:bg-accent hover:text-bgDark text-textMuted border border-white/10 px-3 py-1.5 rounded-full transition font-bold cursor-pointer">
+              👕 بوست براند ملابس
+            </button>
+            <button type="button" onclick="setAiPrompt('منيو إلكتروني QR وموقع لمطعم برجر ووجبات سريعة بخط واضح')" class="text-xs bg-bgDark/80 hover:bg-accent hover:text-bgDark text-textMuted border border-white/10 px-3 py-1.5 rounded-full transition font-bold cursor-pointer">
+              🍔 منيو مطعم برجر
+            </button>
+            <button type="button" onclick="setAiPrompt('موقع وصفحة هبوط لمدرس ثانوية عامة أو أكاديمية تعليمية بخط حديث')" class="text-xs bg-bgDark/80 hover:bg-accent hover:text-bgDark text-textMuted border border-white/10 px-3 py-1.5 rounded-full transition font-bold cursor-pointer">
+              🎓 منصة مدرس / أكاديمية
+            </button>
+            <button type="button" onclick="setAiPrompt('هوية بصرية كاملة وكروت شخصية لعيادة أسنان أو مركز طبي بألوان مريحة')" class="text-xs bg-bgDark/80 hover:bg-accent hover:text-bgDark text-textMuted border border-white/10 px-3 py-1.5 rounded-full transition font-bold cursor-pointer">
+              🏥 هوية عيادة / مركز طبي
+            </button>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="grid sm:grid-cols-12 gap-3 bg-bgDark/90 p-3.5 rounded-2xl border border-white/15">
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-textMuted mb-1 px-1">اسم البراند / المشروع</label>
+              <input id="ai-brand-input" type="text" placeholder="مثال: قهوة المزاج" class="w-full bg-cardDark border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-accent">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-textMuted mb-1 px-1">نوع النشاط / المجال</label>
+              <select id="ai-biz-type" class="w-full bg-cardDark border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-accent">
+                <option value="auto">تحديد تلقائي ذكي ✨</option>
+                <option value="cafe">كافيه / مطعم / حلويات</option>
+                <option value="fashion">ملابس / عطور / تجميل</option>
+                <option value="edu">مدرس / أكاديمية / عيادة</option>
+                <option value="tech">شركة / جيم / متجر إلكتروني</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-textMuted mb-1 px-1">اوصف التصميم أو اسم الخط اللي في دماغك</label>
+              <input id="ai-prompt-input" type="text" placeholder="مثال: عايز تصميم كذا بخط كوفي أو رقعة..." class="w-full bg-cardDark border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-accent" onkeydown="if(event.key==='Enter') runAiAssistant()">
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button type="button" onclick="runAiAssistant()" class="w-full bg-accent hover:bg-emerald-400 text-bgDark font-extrabold py-2.5 px-4 rounded-xl text-sm transition shadow-lg shadow-accent/20 flex items-center justify-center gap-1.5 h-[42px] cursor-pointer">
+                <span>ابتكر الآن</span>
+                <span>⚡</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Loading Indicator -->
+          <div id="ai-loading" class="hidden mt-6 p-6 rounded-2xl bg-bgDark/70 border border-accent/20 text-center">
+            <div class="flex justify-center mb-3"><div class="dot-flashing"></div></div>
+            <p class="text-sm text-accent font-bold">جاري تجهيز اقتراحات مناسبة لنوع مشروعك...</p>
+          </div>
+
+          <!-- AI Response Container -->
+          <div id="ai-result" class="mt-6 rounded-2xl bg-bgDark/95 border border-white/15 p-5 sm:p-6 transition-all">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. DIRECT PAYMENT METHODS SECTION (طرق الدفع المباشرة بأرقامك)
+  ========================================================== -->
+  <section id="payment" class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-accent/15 text-accent text-xs font-extrabold border border-accent/30 mb-2">
+          <span>💳</span> دفع سريع وآمن في مصر 🇪🇬
+        </span>
+        <h2 class="font-lalezar text-3xl sm:text-5xl text-white">طرق الدفع المباشرة</h2>
+        <p class="text-textMuted text-sm sm:text-base mt-2">
+          تقدر تدفع المقدم (٥٠٪) أو قيمة العرض بضغطة واحدة! انسخ الرقم أو افتح التطبيق مباشرة، وبعد التحويل ابعتلنا سكرين شوت على واتساب.
+        </p>
+      </div>
+
+      <div id="payment-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated dynamically from CFG.payment -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. HUGE INTERACTIVE FONT LIBRARY (مكتبة الخطوط الضخمة - 30 خط)
+  ========================================================== -->
+  <section id="fonts" class="py-16 px-4 bg-cardDark/30 border-y border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-accent2 font-extrabold text-sm">30 خط عربي وإنجليزي مدمجين لايف</span>
+        <h2 class="font-lalezar text-3xl sm:text-5xl text-white mt-1">مكتبة الخطوط الضخمة 🔤</h2>
+        <p class="text-textMuted text-sm sm:text-base mt-2">
+          اكتب اسم مشروعك أو أي جملة وشوف شكلها الحقيقي لايف بـ 30 خط مختلف (كوفي، نسخ، رقعة، حديث، عناوين، وإنجليزي) واطلب تصميمك بالخط اللي يعجبك!
+        </p>
+      </div>
+
+      <!-- Live Font Preview Control Bar -->
+      <div class="bg-cardDark border border-white/15 rounded-2xl p-4 sm:p-5 mb-8 shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-5">
+            <label class="block text-xs text-accent font-bold mb-1">✍️ اكتب النص اللي عايز تجربه على كل الخطوط:</label>
+            <input id="font-preview-text" type="text" value="Ammar Studio • إبداع بلا حدود" oninput="updateFontPreviews()" class="w-full bg-bgDark border border-white/15 rounded-xl px-4 py-3 text-base text-white focus:outline-none focus:border-accent">
+          </div>
+          <div class="md:col-span-3">
+            <label class="block text-xs text-textMuted font-bold mb-1">حجم الخط: <span id="font-size-val" class="text-accent2">28px</span></label>
+            <input id="font-size-slider" type="range" min="18" max="46" value="28" oninput="updateFontPreviews()" class="w-full accent-[#19d3a2] cursor-pointer">
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-xs text-textMuted font-bold mb-1">تصنيف الخطوط:</label>
+            <select id="font-category-filter" onchange="renderFontsGrid()" class="w-full bg-bgDark border border-white/15 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-accent">
+              <option value="all">كل الخطوط (30 خط)</option>
+              <option value="kufi">خطوط كوفي وهندسية (Kufi)</option>
+              <option value="naskh">خطوط نسخ وتراثي (Naskh)</option>
+              <option value="ruqaa">خطوط رقعة وحر (Ruqaa & Free)</option>
+              <option value="modern">خطوط حديثة للمواقع (Modern)</option>
+              <option value="display">خطوط عناوين ولوجوهات (Display)</option>
+              <option value="english">خطوط إنجليزية احترافية (English)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fonts Cards Grid -->
+      <div id="fonts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. SHOWCASE PORTFOLIO & DESIGNS GALLERY (معرض الأعمال والتصميمات)
+  ========================================================== -->
+  <section id="work" class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-accent font-extrabold text-sm">معرض الإبداع</span>
+          <h2 class="font-lalezar text-3xl sm:text-5xl text-white mt-1">أعمالنا وتصميماتنا 🔥</h2>
+          <p class="text-textMuted text-sm sm:text-base mt-1">شاهد نماذج وأفكارًا تجريبية توضح أسلوب التصميم. أضف أعمال العملاء الحقيقية بعد الحصول على إذنهم.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="portfolio-filters">
+          <button onclick="filterPortfolio('all', this)" class="filter-btn active bg-accent text-bgDark font-extrabold px-4 py-2 rounded-full text-xs sm:text-sm transition cursor-pointer">الكل (18)</button>
+          <button onclick="filterPortfolio('web', this)" class="filter-btn bg-cardDark text-textMuted hover:text-white border border-white/10 font-bold px-4 py-2 rounded-full text-xs sm:text-sm transition cursor-pointer">💻 مواقع</button>
+          <button onclick="filterPortfolio('logo', this)" class="filter-btn bg-cardDark text-textMuted hover:text-white border border-white/10 font-bold px-4 py-2 rounded-full text-xs sm:text-sm transition cursor-pointer">🎨 لوجو وهوية</button>
+          <button onclick="filterPortfolio('social', this)" class="filter-btn bg-cardDark text-textMuted hover:text-white border border-white/10 font-bold px-4 py-2 rounded-full text-xs sm:text-sm transition cursor-pointer">📱 سوشيال ميديا</button>
+          <button onclick="filterPortfolio('print', this)" class="filter-btn bg-cardDark text-textMuted hover:text-white border border-white/10 font-bold px-4 py-2 rounded-full text-xs sm:text-sm transition cursor-pointer">🖨️ منيو ومطبوعات</button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. FAQ & DIRECT WHATSAPP CONTACT SECTION
+  ========================================================== -->
+  <section id="contact" class="py-16 px-4 bg-cardDark/30 border-t border-white/5">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <!-- FAQ -->
+      <div class="lg:col-span-6">
+        <h2 class="font-lalezar text-3xl sm:text-4xl text-white mb-2">أسئلة شائعة</h2>
+        <p class="text-textMuted text-sm mb-6">إجابات سريعة على أكتر الأسئلة اللي بتوصلنا.</p>
+        
+        <div class="space-y-3">
+          <details class="bg-cardDark rounded-2xl p-4 border border-white/10 group">
+            <summary class="cursor-pointer font-extrabold text-white list-none flex items-center justify-between">
+              <span>الشغل بياخد قد إيه وقت؟</span>
+              <span class="text-accent group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-textMuted text-sm mt-3 leading-relaxed">اللوجو وتصميمات السوشيال ميديا بتخلص خلال ٢٤ لـ ٤٨ ساعة، والصفحة الواحدة أو المنيو الإلكتروني في كام يوم، والمواقع الكبيرة بنحدد مدتها معاك قبل البدء.</p>
+          </details>
+
+          <details class="bg-cardDark rounded-2xl p-4 border border-white/10 group">
+            <summary class="cursor-pointer font-extrabold text-white list-none flex items-center justify-between">
+              <span>أقدر أعدّل على التصميم أو الموقع بعد التسليم؟</span>
+              <span class="text-accent group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-textMuted text-sm mt-3 leading-relaxed">طبعاً! ليك تعديلات مجانية بعد التسليم لحد ما تكون راضي بنسبة ١٠٠٪ عن النتيجة.</p>
+          </details>
+
+          <details class="bg-cardDark rounded-2xl p-4 border border-white/10 group">
+            <summary class="cursor-pointer font-extrabold text-white list-none flex items-center justify-between">
+              <span>إزاي أتواصل معاكم على واتساب لو كنت فاتح من الكمبيوتر؟</span>
+              <span class="text-accent group-open:rotate-180 transition">▼</span>
+            </summary>
+            <p class="text-textMuted text-sm mt-3 leading-relaxed">
+              أي زرار واتساب في الموقع بيفتحلك محادثة مباشرة على رقمنا <span dir="ltr" class="text-accent font-mono">+20 12 87515307</span>، وكمان تقدر تنسخ الرقم بضغطة واحدة من هنا:
+              <button type="button" onclick="copyText('01287515307', 'تم نسخ رقم الواتساب: 01287515307')" class="mt-2 inline-flex items-center gap-1.5 bg-accent/15 text-accent border border-accent/30 px-3 py-1 rounded-lg text-xs font-extrabold cursor-pointer">
+                <span>📋 نسخ رقم الواتساب (01287515307)</span>
+              </button>
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-6">
+        <div class="bg-cardDark border border-accent/35 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <h2 class="font-lalezar text-3xl sm:text-4xl text-white mb-1">ابدأ مشروعك دلوقتي 🚀</h2>
+          <p class="text-textMuted text-sm mb-6">املا البيانات وهنفتحلك واتساب برسالة جاهزة فيها كل تفاصيل طلبك.</p>
+
+          <form onsubmit="sendContactWhatsApp(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-textMuted mb-1">اسمك أو اسم البراند *</label>
+                <input id="contact-name" type="text" required placeholder="اكتب اسمك هنا..." class="w-full bg-bgDark border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-textMuted mb-1">رقم تليفونك (واتساب) *</label>
+                <input id="contact-phone" type="tel" required placeholder="01xxxxxxxxx" class="w-full bg-bgDark border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-textMuted mb-1">محتاج إيه لبيزنسك؟</label>
+              <select id="contact-service" class="w-full bg-bgDark border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent">
+                <option value="عرض البداية (لوجو + 2 سوشيال) - 350 ج.م">🌱 عرض البداية (لوجو + 2 سوشيال) — 350 ج.م</option>
+                <option value="عرض الكافيهات والمطاعم (منيو QR + 3 سوشيال) - 650 ج.م">☕ عرض الكافيهات والمطاعم (منيو QR + 3 سوشيال) — 650 ج.م</option>
+                <option value="عرض البيزنس الشامل (موقع + لوجو + 5 سوشيال) - 1,150 ج.م">🚀 عرض البيزنس الشامل (موقع + لوجو + 5 سوشيال) — 1,150 ج.م</option>
+                <option value="عرض السوشيال الشهرية (10 تصميمات) - 550 ج.م">📱 عرض السوشيال الشهرية (10 تصميمات) — 550 ج.م</option>
+                <option value="موقع أو صفحة هبوط">💻 موقع أو صفحة هبوط</option>
+                <option value="منيو إلكتروني QR">📋 منيو إلكتروني QR</option>
+                <option value="لوجو وهوية بصرية">🎨 لوجو وهوية بصرية</option>
+                <option value="تصميمات سوشيال ميديا">📱 تصميمات سوشيال ميديا</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-textMuted mb-1">تفاصيل إضافية أو الخط المفضل (اختياري)</label>
+              <textarea id="contact-msg" rows="3" placeholder="احكيلنا عن مشروعك أو الخطوط والألوان اللي بتحبها..." class="w-full bg-bgDark border border-white/15 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-[#25d366] hover:bg-[#20bd5a] text-bgDark font-extrabold py-3.5 px-6 rounded-xl text-base transition shadow-lg shadow-[#25d366]/25 flex items-center justify-center gap-2 cursor-pointer">
+              <span>ابعت بياناتك وطلبك على واتساب</span>
+              <span dir="ltr" class="font-mono text-sm">(+20 12 87515307)</span>
+              <span>💬</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 text-center border-t border-white/10 text-textMuted text-sm">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-lalezar text-xl text-accent">Ammar Studio</div>
+      <div>© <span id="year"></span> جميع الحقوق محفوظة — مصر 🇪🇬</div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openWhatsAppChat('أهلاً Ammar Studio 👋، حابب أستفسر عن خدماتكم.')" class="text-white hover:text-accent font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>واتساب:</span>
+          <span dir="ltr" class="font-mono">+20 12 87515307</span>
+        </button>
+        <button type="button" onclick="copyText('01287515307', 'تم نسخ رقم الواتساب!')" class="text-xs bg-white/10 hover:bg-accent hover:text-bgDark text-white px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">
+          نسخ
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" onclick="openWhatsAppChat('أهلاً Ammar Studio 👋، حابب أستفسر عن العروض والخدمات المتاحة.')" aria-label="تواصل واتساب" class="wa-float fixed bottom-5 left-5 z-50 bg-[#25d366] hover:bg-[#1ebe5d] text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 font-extrabold text-sm transition cursor-pointer">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+    <span class="hidden sm:inline">تواصل واتساب</span>
+  </button>
+
+  <!-- Lightbox Modal for Previewing Designs -->
+  <div id="design-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md p-4 flex items-center justify-center" onclick="if(event.target===this) closeModal()">
+    <div class="bg-cardDark border border-white/15 rounded-3xl max-w-2xl w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500 text-white font-bold grid place-items-center transition cursor-pointer">✕</button>
+      <div id="modal-visual" class="rounded-2xl overflow-hidden mb-5 border border-white/10"></div>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span id="modal-cat" class="text-xs font-extrabold text-accent bg-accent/15 px-3 py-1 rounded-full"></span>
+          <h3 id="modal-title" class="font-lalezar text-2xl sm:text-3xl text-white mt-2"></h3>
+          <p id="modal-desc" class="text-textMuted text-sm mt-1"></p>
+        </div>
+        <button id="modal-wa-btn" type="button" class="bg-[#25d366] hover:bg-[#20bd5a] text-bgDark font-extrabold px-6 py-3 rounded-full text-sm transition flex items-center gap-2 cursor-pointer">
+          <span>اطلب تصميم زيه على واتساب</span>
+          <span>💬</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       CONFIGURATION (عدّل أرقام الدفع والواتساب من هنا بسهولة)
+    ========================================================== */
+    const CFG = {
+      brand: "Ammar Studio",
+      whatsappPhone: "201287515307", // رقم واتساب بصيغة دولية بدون +
+
+      // أرقام وطرق الدفع المباشرة (عدّل الأرقام هنا في أي وقت)
+      payment: [],
+
+      // قسم العروض والخصومات (كومبو)
+      combos: [
+        {
+          id: "starter",
+          badge: "خصم 80 ج.م",
+          icon: "🌱",
+          title: "عرض البداية (Starter)",
+          subtitle: "مثالي للمشاريع والصفحات الجديدة",
+          oldPrice: 430,
+          newPrice: 350,
+          save: 80,
+          features: [
+            "تصميم لوجو احترافي (نموذجين)",
+            "2 تصميم سوشيال ميديا إعلاني",
+            "تسليم ملفات عالية الجودة PNG/PDF",
+            "تعديلات مجانية حتى الرضا التام"
+          ]
+        },
+        {
+          id: "cafe",
+          badge: "الأكثر طلباً 🔥",
+          icon: "☕",
+          title: "عرض الكافيهات والمطاعم",
+          subtitle: "وفر 120 ج.م مع منيو QR + سوشيال",
+          oldPrice: 770,
+          newPrice: 650,
+          save: 120,
+          hot: true,
+          features: [
+            "منيو إلكتروني تفاعلي بكود QR",
+            "3 تصميمات سوشيال ميديا للعروض",
+            "إمكانية تعديل الأسعار بسهولة",
+            "زرار طلب مباشر على واتساب"
+          ]
+        },
+        {
+          id: "business",
+          badge: "وفر 150 ج.م 👑",
+          icon: "🚀",
+          title: "عرض البيزنس الشامل",
+          subtitle: "موقع متكامل + هوية بصرية كاملة",
+          oldPrice: 1300,
+          newPrice: 1150,
+          save: 150,
+          features: [
+            "موقع تعريفي / صفحة هبوط كاملة",
+            "لوجو + هوية بصرية وألوان",
+            "5 تصميمات سوشيال ميديا هدية",
+            "نشر الموقع على رابط سريع ودعم شهر"
+          ]
+        },
+        {
+          id: "social_month",
+          badge: "خصم 150 ج.م",
+          icon: "📱",
+          title: "عرض السوشيال الشهرية",
+          subtitle: "خلي صفحتك نشيطة طول الشهر",
+          oldPrice: 700,
+          newPrice: 550,
+          save: 150,
+          features: [
+            "10 تصميمات سوشيال ميديا متنوعة",
+            "تصميم كافر (غلاف) فيسبوك هدية",
+            "تناسق كامل في الخطوط والألوان",
+            "تسليم سريع على دفعات أسبوعية"
+          ]
+        }
+      ],
+
+      // الأسعار العادية (الخدمات الفردية)
+      singleServices: [
+        { icon: "📱", name: "تصميم بوست سوشيال ميديا", price: "80 ج.م", desc: "بوست إعلاني أو ستوري مقاس فيسبوك وإنستجرام بجودة عالية." },
+        { icon: "🎨", name: "تصميم لوجو احترافي", price: "250 ج.م", desc: "تصميم شعار مميز لبراندك مع تسليم النسخة الشفافة والملفات الأصلية." },
+        { icon: "🪪", name: "كارت شخصي وجهين + QR", price: "120 ج.م", desc: "تصميم كارت بيزنس جاهز للطباعة مع كود QR لرقمك أو موقعك." },
+        { icon: "📋", name: "منيو إلكتروني QR", price: "450 ج.م", desc: "منيو تفاعلي للكافيهات والمطاعم يفتح بالموبايل مع زرار طلب واتساب." },
+        { icon: "💻", name: "صفحة هبوط / موقع تعريفي", price: "650 ج.م", desc: "موقع سريع ومتجاوب مع الموبايل والكمبيوتر لعرض خدماتك ومنتجاتك." },
+        { icon: "🖨️", name: "بانر / فلاير مطبوعات", price: "150 ج.م", desc: "تصميم بانر واجهة محل أو فلاير دعائي بمقاسات الطباعة الدقيقة." }
+      ]
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* =========================================================
+       SUBTLE WEB AUDIO API CLICK SOUNDS (WITH TOGGLE)
+    ========================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playClickSound(freq = 620) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.055);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("sound-toggle-btn").textContent = soundEnabled ? "🔊" : "🔇";
+      if (soundEnabled) playClickSound(750);
+      showToast(soundEnabled ? "تم تفعيل المؤثرات الصوتية 🔊" : "تم كتم الصوت 🔇", "🔔");
+    }
+
+    /* =========================================================
+       TOAST & CLIPBOARD HELPER (IFRAME SAFE)
+    ========================================================== */
+    let toastTimer;
+    function showToast(msg, icon = "✅") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("translate-y-24", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("translate-y-24", "opacity-0");
+      }, 3200);
+    }
+
+    function copyText(text, successMsg = "تم النسخ بنجاح!") {
+      playClickSound(700);
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "📋");
+      } catch (err) {
+        showToast("الرقم: " + text, "ℹ️");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================
+       RELIABLE WHATSAPP LAUNCHER (WORKS IN SANDBOX & BROWSER)
+    ========================================================== */
+    function openWhatsAppChat(messageText) {
+      playClickSound(680);
+      const encoded = encodeURIComponent(messageText);
+      const apiUrl = `https://api.whatsapp.com/send?phone=${CFG.whatsappPhone}&text=${encoded}`;
+
+      // Direct navigation is more reliable on mobile browsers and avoids popup blockers.
+      window.location.href = apiUrl;
+    }
+
+    // Mobile Menu Controls
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      playClickSound();
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+    function closeMobileMenu() {
+      playClickSound();
+      document.getElementById("mobile-menu").classList.add("hidden");
+    }
+
+    /* =========================================================
+       RENDER 2. COMBO OFFERS
+    ========================================================== */
+    document.getElementById("combo-packages-grid").innerHTML = CFG.combos.map(c => `
+      <div class="card-base rounded-3xl p-5 relative flex flex-col justify-between ${c.hot ? 'border-accent2 shadow-xl shadow-accent2/15 bg-gradient-to-b from-[#132644] to-cardDark' : ''}">
+        <span class="absolute -top-3 left-4 ${c.hot ? 'bg-accent2 text-bgDark' : 'bg-accent text-bgDark'} text-xs font-black px-3.5 py-1 rounded-full shadow">
+          ${c.badge}
+        </span>
+        <div>
+          <div class="text-3xl mb-2 mt-1">${c.icon}</div>
+          <h3 class="font-lalezar text-2xl text-white">${c.title}</h3>
+          <p class="text-xs text-textMuted mb-3">${c.subtitle}</p>
+          
+          <div class="bg-bgDark/85 rounded-2xl p-3 mb-4 border border-white/10 flex items-baseline justify-between">
+            <div>
+              <span class="font-lalezar text-3xl text-accent2">${c.newPrice}</span>
+              <span class="text-xs font-bold text-accent2">ج.م</span>
+            </div>
+            <div class="text-left">
+              <span class="block text-xs text-textMuted line-through">${c.oldPrice} ج.م</span>
+              <span class="text-[11px] text-accent font-extrabold">وفرت ${c.save} ج.م</span>
+            </div>
+          </div>
+
+          <ul class="space-y-2 text-xs sm:text-sm text-textMuted mb-5">
+            ${c.features.map(f => `<li class="flex items-start gap-2"><span class="text-accent font-bold">✓</span><span>${f}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <button type="button"
+           onclick="openWhatsAppChat('أهلاً Ammar Studio 🔥، عايز أحجز (${c.title}) بسعر ${c.newPrice} ج.م (بدلاً من ${c.oldPrice} ج.م).\\n• الاسم: \\n• رقم التليفون: ')"
+           class="w-full text-center py-3 rounded-xl font-extrabold text-sm transition cursor-pointer ${c.hot ? 'bg-accent2 hover:bg-amber-400 text-bgDark' : 'bg-accent hover:bg-emerald-400 text-bgDark'}">
+          احجز العرض ده فوراً 💬
+        </button>
+      </div>
+    `).join('');
+
+    /* =========================================================
+       RENDER 3. STANDARD INDIVIDUAL PRICING
+    ========================================================== */
+    document.getElementById("single-prices-grid").innerHTML = CFG.singleServices.map(s => `
+      <div class="card-base rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-accent/15 text-2xl grid place-items-center">${s.icon}</span>
+            <span class="font-lalezar text-2xl text-accent2 bg-bgDark px-3.5 py-1 rounded-full border border-white/10">${s.price}</span>
+          </div>
+          <h3 class="font-lalezar text-xl text-white mb-1">${s.name}</h3>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed">${s.desc}</p>
+        </div>
+        <button type="button"
+           onclick="openWhatsAppChat('أهلاً Ammar Studio، عايز أطلب خدمة (${s.name}) بسعر ${s.price}.\\n• الاسم: \\n• رقم التليفون: ')"
+           class="w-full py-2.5 rounded-xl bg-bgDark hover:bg-accent hover:text-bgDark text-white border border-white/15 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+          اطلب الخدمة على واتساب 💬
+        </button>
+      </div>
+    `).join('');
+
+    /* =========================================================
+       RENDER 5. DIRECT PAYMENT CARDS (INSTAPAY, VODAFONE, ORANGE)
+    ========================================================== */
+    const paymentGrid = document.getElementById("payment-cards-grid");
+    paymentGrid.innerHTML = CFG.payment.length
+      ? CFG.payment.map(p => `
+        <div class="rounded-3xl p-6 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between border border-white/20"
+             style="background: linear-gradient(135deg, ${p.colorFrom}, ${p.colorTo});">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-black/30 backdrop-blur-sm text-white text-[11px] font-extrabold px-3 py-1 rounded-full border border-white/20">${p.badge}</span>
+              <span class="text-2xl">💳</span>
+            </div>
+            <h3 class="font-lalezar text-2xl sm:text-3xl mb-1">${p.name}</h3>
+            <p class="text-xs text-white/85 mb-4">${p.handle}</p>
+            <div class="bg-black/35 rounded-2xl p-3.5 mb-4 border border-white/20 flex items-center justify-between gap-2">
+              <span dir="ltr" class="font-mono text-lg sm:text-xl font-black tracking-wider text-white">${p.number}</span>
+              <button type="button" onclick="copyText('${p.number}', 'تم نسخ رقم التحويل')"
+                      class="bg-white text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl">📋 نسخ الرقم</button>
+            </div>
+          </div>
+          <a href="${p.actionUrl}" class="block w-full text-center bg-white text-slate-950 font-extrabold py-3 rounded-xl text-sm">${p.btnLabel}</a>
+          <p class="text-[11px] text-center text-white/85 mt-2">${p.note}</p>
+        </div>
+      `).join("")
+      : `<div class="sm:col-span-2 md:col-span-3 rounded-2xl border border-accent/30 bg-cardDark p-6 text-center">
+           <div class="text-3xl mb-2">🔒</div>
+           <h3 class="font-lalezar text-xl text-white mb-1">الدفع الإلكتروني قيد التجهيز</h3>
+           <p class="text-sm text-textMuted">تواصل معنا على واتساب لتأكيد الطلب وطريقة الدفع المتاحة. لن نعرض أرقام تحويل قبل تفعيلها رسميًا.</p>
+         </div>`;
+
+    /* =========================================================
+       6. HUGE FONT LIBRARY (30 ARABIC & ENGLISH GOOGLE FONTS)
+    ========================================================== */
+    const FONTS_DATA = [
+      { name: "Reem Kufi (ريم كوفي)", family: "'Reem Kufi', sans-serif", cat: "kufi", tag: "كوفي هندسي", desc: "مستوحى من الخط الكوفي الأصيل بلمسة عصرية، رهيب للبراندات والكافيهات." },
+      { name: "Noto Kufi Arabic (نوتو كوفي)", family: "'Noto Kufi Arabic', sans-serif", cat: "kufi", tag: "كوفي حديث", desc: "خط كوفي متوازن وقوي جداً للعناوين والشعارات التجارية." },
+      { name: "Kufam (كوفام)", family: "'Kufam', sans-serif", cat: "kufi", tag: "كوفي معاصر", desc: "خط كوفي معاصر بأبعاد هندسية متوازنة للهويات الحديثة." },
+      { name: "Qahiri (قاهري)", family: "'Qahiri', sans-serif", cat: "kufi", tag: "كوفي فني", desc: "خط كوفي مصري مستوحى من لافتات القاهرة التراثية بلمسة جريئة." },
+      { name: "Blaka (بلاكا)", family: "'Blaka', cursive", cat: "kufi", tag: "كوفي عريض", desc: "خط عربي عريض ومميز جداً للبوسترات الفنية والشعارات." },
+
+      { name: "Amiri (أميري)", family: "'Amiri', serif", cat: "naskh", tag: "نسخ كلاسيكي فاخر", desc: "خط نسخ كلاسيكي فخم يناسب البراندات التراثية، العقارات، ودور النشر." },
+      { name: "Scheherazade New (شهرزاد)", family: "'Scheherazade New', serif", cat: "naskh", tag: "نسخ أصيل", desc: "خط نسخ عربي تقليدي بوضوح عالي وأناقة كلاسيكية." },
+      { name: "Lateef (لطيف)", family: "'Lateef', serif", cat: "naskh", tag: "نسخ ناعم", desc: "خط نسخ خفيف وراقي مناسب للعلامات التجارية الهادئة." },
+      { name: "Markazi Text (مركزي)", family: "'Markazi Text', serif", cat: "naskh", tag: "نسخ عصري", desc: "خط نسخ عربي متقن يجمع بين الكلاسيكية والوضوح على الشاشات." },
+      { name: "Noto Naskh Arabic (نوتو نسخ)", family: "'Noto Naskh Arabic', serif", cat: "naskh", tag: "نسخ قياسي", desc: "خط نسخ احترافي واضح ومريح جداً في القراءة." },
+      { name: "Harmattan (هرمتان)", family: "'Harmattan', sans-serif", cat: "naskh", tag: "نسخ بسيط", desc: "خط نسخ مبسط وأنيق للمحتوى التجاري والتعليمي." },
+      { name: "Mirza (ميرزا)", family: "'Mirza', serif", cat: "naskh", tag: "نسخ فني", desc: "خط نسخ بلمسة زخرفية راقية للعناوين والمناسبات." },
+      { name: "Katibeh (كتيبة)", family: "'Katibeh', cursive", cat: "naskh", tag: "نسخ عريض", desc: "خط عربي كلاسيكي بحروف عريضة وجذابة للعناوين." },
+      { name: "Gulzar (جلزار)", family: "'Gulzar', serif", cat: "naskh", tag: "نستعليق فاخر", desc: "خط نستعليق فني ساحر للعطور، الحلويات الشرقية، والهدايا." },
+
+      { name: "Aref Ruqaa (عارف رقعة)", family: "'Aref Ruqaa', serif", cat: "ruqaa", tag: "خط الرقعة", desc: "خط رقعة عربي أصيل بلمسة فنية يدوية، يدي فخامة للمطاعم والمخابز." },
+      { name: "Lemonada (ليمونادة)", family: "'Lemonada', cursive", cat: "ruqaa", tag: "خط حر مبهج", desc: "خط عربي حر بلمسة فنية دافئة، رائع للكافيهات والعصائر." },
+      { name: "Vibes (فايبز)", family: "'Vibes', cursive", cat: "ruqaa", tag: "خط حر أنيق", desc: "خط عربي انسيابي بلمسة يدوية جميلة للبراندات الإبداعية." },
+      { name: "Marhey (مرحي)", family: "'Marhey', cursive", cat: "ruqaa", tag: "خط حر كرتوني", desc: "خط مبهج وممتع، مثالي لمحلات الحلويات والأطفال." },
+
+      { name: "Cairo (كايرو)", family: "'Cairo', sans-serif", cat: "modern", tag: "مودرن شامل", desc: "أشهر خط عربي حديث للمواقع والتطبيقات والهويات العصرية." },
+      { name: "Tajawal (تجوال)", family: "'Tajawal', sans-serif", cat: "modern", tag: "بسيط وأنيق", desc: "خط هندسي ناعم ومريح للعين، ممتاز للمواقع الطبية والشركات." },
+      { name: "Alexandria (إسكندرية)", family: "'Alexandria', sans-serif", cat: "modern", tag: "هندسي حديث", desc: "خط مصري هندسي عصري جداً للمتاجر الإلكترونية والبراندات." },
+      { name: "IBM Plex Arabic", family: "'IBM Plex Sans Arabic', sans-serif", cat: "modern", tag: "شركات وتقنية", desc: "خط مؤسسي احترافي يعطي ثقة ومصداقية عالية." },
+      { name: "Readex Pro (ريديكس برو)", family: "'Readex Pro', sans-serif", cat: "modern", tag: "واجهات وتطبيقات", desc: "خط رقمي فائق الوضوح مصمم خصيصاً للشاشات." },
+      { name: "Almarai (المراعي)", family: "'Almarai', sans-serif", cat: "modern", tag: "تجاري واضح", desc: "خط عملي وسريع القراءة للمنيوهات والعروض التجارية." },
+      { name: "Mada (مدى)", family: "'Mada', sans-serif", cat: "modern", tag: "مينيمال هادئ", desc: "خط بسيط جداً بدون زوائد يناسب البراندات الهادئة." },
+      { name: "Rubik (روبيك)", family: "'Rubik', sans-serif", cat: "modern", tag: "دائري ناعم", desc: "خط بزوايا دائرية خفيفة يدي إحساس بالود والحداثة." },
+
+      { name: "Lalezar (لاليزار)", family: "'Lalezar', cursive", cat: "display", tag: "عناوين ولوجوهات", desc: "خط عريض وجريء مثالي للشعارات وبوستات السوشيال ميديا." },
+      { name: "Changa (تشانجا)", family: "'Changa', sans-serif", cat: "display", tag: "رياضي وتقني", desc: "خط عريض بلمسة مربعة عصرية للجيم وبراندات الملابس." },
+      { name: "El Messiri (المسيري)", family: "'El Messiri', sans-serif", cat: "display", tag: "أنيق وعصري", desc: "يجمع بين أصالة الخط العربي وحداثة التصميم لمراكز التجميل." },
+      { name: "Rakkas (رقاص)", family: "'Rakkas', cursive", cat: "display", tag: "عناوين جريئة", desc: "خط عناوين عريض بلمسة فنية ملفتة للنظر." },
+      { name: "Baloo Bhaijaan 2 (بالو)", family: "'Baloo Bhaijaan 2', cursive", cat: "display", tag: "دائري عريض", desc: "خط دائري محبوب للمطاعم والعروض الجذابة." },
+
+      { name: "Montserrat (إنجليزي)", family: "'Montserrat', sans-serif", cat: "english", tag: "English Modern", desc: "خط إنجليزي هندسي قوي وعالمي للوجوهات والمواقع الحديثة." },
+      { name: "Poppins (إنجليزي)", family: "'Poppins', sans-serif", cat: "english", tag: "English Clean", desc: "خط إنجليزي دائري عصري للتطبيقات والمتاجر." },
+      { name: "Playfair Display (إنجليزي)", family: "'Playfair Display', serif", cat: "english", tag: "English Luxury", desc: "خط إنجليزي كلاسيكي فاخر للموضة والعطور." }
+    ];
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderFontsGrid() {
+      const cat = document.getElementById("font-category-filter").value;
+      const filtered = cat === "all" ? FONTS_DATA : FONTS_DATA.filter(f => f.cat === cat);
+      const text = document.getElementById("font-preview-text").value || "Ammar Studio • إبداع بلا حدود";
+      const size = document.getElementById("font-size-slider").value;
+
+      document.getElementById("fonts-grid").innerHTML = filtered.map(f => `
+        <div class="card-base rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+            <div>
+              <span class="font-bold text-white text-sm">${f.name}</span>
+              <span class="mr-2 text-[11px] bg-accent/15 text-accent px-2.5 py-0.5 rounded-full font-bold">${f.tag}</span>
+            </div>
+            <button type="button"
+               onclick="openWhatsAppChat('أهلاً Ammar Studio، عجبني خط (${f.name}) وعايز أستخدمه في تصميمي!')"
+               class="text-xs bg-bgDark hover:bg-accent hover:text-bgDark text-accent border border-accent/40 px-3 py-1.5 rounded-full font-bold transition cursor-pointer">
+              اطلب بالخط ده 💬
+            </button>
+          </div>
+
+          <div class="py-3 px-2 bg-bgDark/65 rounded-xl overflow-hidden text-center">
+            <p class="font-live-sample text-white break-words leading-snug" style="font-family: ${f.family}; font-size: ${size}px;">
+              ${escapeHtml(text)}
+            </p>
+          </div>
+
+          <p class="text-xs text-textMuted">${f.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function updateFontPreviews() {
+      const text = document.getElementById("font-preview-text").value || "Ammar Studio • إبداع بلا حدود";
+      const size = document.getElementById("font-size-slider").value;
+      document.getElementById("font-size-val").textContent = size + "px";
+      document.querySelectorAll(".font-live-sample").forEach(el => {
+        el.textContent = text;
+        el.style.fontSize = size + "px";
+      });
+    }
+
+    renderFontsGrid();
+
+    /* =========================================================
+       4. SMART AI DESIGN & FONT STUDIO ENGINE
+    ========================================================== */
+    const AI_PRESETS = {
+      cafe: {
+        reply: "أكيد يا فنان! لمجال الكافيهات والمطاعم، أهم حاجة إن التصميم يفتح النفس ويدي إحساس بالدفء والجودة العالية.",
+        concept: "خلفية دافئة مع لمسات ذهبية أو برتقالية شهية، وإبراز صور المنتجات مع منيو QR سريع.",
+        colors: ["#2b1810", "#d97706", "#fbbf24", "#fef3c7"],
+        fonts: [
+          { name: "Reem Kufi (ريم كوفي)", family: "'Reem Kufi', sans-serif", note: "مثالي للوجو الكافيهات والمحامص" },
+          { name: "Aref Ruqaa (عارف رقعة)", family: "'Aref Ruqaa', serif", note: "ممتاز للمطاعم الشرقية والمخابز" },
+          { name: "Lalezar (لاليزار)", family: "'Lalezar', cursive", note: "خط عريض للعناوين وعروض البرجر" },
+          { name: "Marhey (مرحي)", family: "'Marhey', cursive", note: "خط مبهج للحلويات والعصائر" }
+        ]
+      },
+      fashion: {
+        reply: "اختيار ممتاز! براندات الملابس والأزياء بتحتاج هوية بصرية جريئة وعصرية تخلي اللوجو شكله جامد على التيشيرت والعلب.",
+        concept: "تصميم مينيمال قوي (Minimalist Bold) بتباين عالي بين الأسود والأبيض مع لون مميز يخطف العين في السوشيال ميديا.",
+        colors: ["#09090b", "#f97316", "#e4e4e7", "#ffffff"],
+        fonts: [
+          { name: "Changa (تشانجا)", family: "'Changa', sans-serif", note: "خط شبابي وعصري للستريت وير" },
+          { name: "El Messiri (المسيري)", family: "'El Messiri', sans-serif", note: "خط راقي للأزياء النسائية والعطور" },
+          { name: "Montserrat (إنجليزي)", family: "'Montserrat', sans-serif", note: "عالمي للوجوهات الإنجليزية" },
+          { name: "Alexandria (إسكندرية)", family: "'Alexandria', sans-serif", note: "واضح جداً للمتجر الإلكتروني" }
+        ]
+      },
+      edu: {
+        reply: "تمام جداً! في المجال التعليمي والطبي، العميل بيدور على الثقة، الوضوح، وسهولة الوصول للمعلومة أو الحجز.",
+        concept: "تصميم منظم بألوان مريحة (أزرق ملكي، تركواز، وأبيض ناصع) مع تقسيم واضح للخدمات وزرار حجز فوري.",
+        colors: ["#0f172a", "#0284c7", "#19d3a2", "#f8fafc"],
+        fonts: [
+          { name: "Cairo (كايرو)", family: "'Cairo', sans-serif", note: "الأفضل للعناوين والمنصات التعليمية" },
+          { name: "Tajawal (تجوال)", family: "'Tajawal', sans-serif", note: "مريح جداً في قراءة المواعيد" },
+          { name: "IBM Plex Arabic", family: "'IBM Plex Sans Arabic', sans-serif", note: "يعطي طابع رسمي وموثوق للعيادات" },
+          { name: "Readex Pro", family: "'Readex Pro', sans-serif", note: "ممتاز لواجهات المواقع" }
+        ]
+      },
+      tech: {
+        reply: "فكرة جامدة! للمواقع التقنية والرياضية والشركات، بنركز على السرعة، الحداثة، وإبراز قوة البراند.",
+        concept: "واجهة داكنة (Dark UI) احترافية مع تأثيرات إضاءة نيون خفيفة وأيقونات عصرية تدي انطباع بالقوة والاحترافية.",
+        colors: ["#060e1a", "#19d3a2", "#6366f1", "#eef4ff"],
+        fonts: [
+          { name: "Lalezar (لاليزار)", family: "'Lalezar', cursive", note: "عناوين ضخمة وحماسية للجيم والألعاب" },
+          { name: "Cairo (كايرو)", family: "'Cairo', sans-serif", note: "متوازن جداً للمواقع والشركات" },
+          { name: "Amiri (أميري)", family: "'Amiri', serif", note: "فخامة عالية لشركات العقارات" },
+          { name: "Montserrat (إنجليزي)", family: "'Montserrat', sans-serif", note: "مثالي للشعارات التقنية الحديثة" }
+        ]
+      }
+    };
+
+    function setAiPrompt(text) {
+      playClickSound(650);
+      document.getElementById("ai-prompt-input").value = text;
+      runAiAssistant();
+    }
+
+    function runAiAssistant() {
+      playClickSound(720);
+      const promptInput = document.getElementById("ai-prompt-input").value.trim();
+      const brandInput = document.getElementById("ai-brand-input").value.trim() || "براندك المميز";
+      const bizType = document.getElementById("ai-biz-type").value;
+      const query = promptInput || "تصميم هوية بصرية وموقع احترافي لبيزنس جديد";
+
+      const loadingEl = document.getElementById("ai-loading");
+      const resultEl = document.getElementById("ai-result");
+
+      loadingEl.classList.remove("hidden");
+      resultEl.classList.add("opacity-40");
+
+      setTimeout(() => {
+        loadingEl.classList.add("hidden");
+        resultEl.classList.remove("opacity-40");
+
+        let selectedKey = bizType;
+        if (selectedKey === "auto") {
+          const q = query.toLowerCase();
+          if (["كافيه", "قهوة", "مطعم", "برجر", "أكل", "حلويات", "عصير", "مخبز"].some(k => q.includes(k))) selectedKey = "cafe";
+          else if (["ملابس", "براند", "فاشون", "أزياء", "عطور", "تجميل"].some(k => q.includes(k))) selectedKey = "fashion";
+          else if (["مدرس", "تعليم", "أكاديمية", "كورس", "دكتور", "عيادة", "طبي"].some(k => q.includes(k))) selectedKey = "edu";
+          else selectedKey = "tech";
+        }
+
+        const matched = AI_PRESETS[selectedKey] || AI_PRESETS.tech;
+
+        // Check if user requested a specific font in prompt
+        const mentionedFont = FONTS_DATA.find(f =>
+          query.toLowerCase().includes(f.name.split(" ")[0].toLowerCase()) ||
+          (query.includes("رقعة") && f.name.includes("Ruqaa")) ||
+          (query.includes("كوفي") && f.name.includes("Kufi")) ||
+          (query.includes("نسخ") && f.name.includes("Amiri")) ||
+          (query.includes("عريض") && f.name.includes("Lalezar"))
+        );
+
+        let suggestedFonts = [...matched.fonts];
+        if (mentionedFont && !suggestedFonts.some(sf => sf.name === mentionedFont.name)) {
+          suggestedFonts.unshift({
+            name: mentionedFont.name + " (اختيارك ⭐)",
+            family: mentionedFont.family,
+            note: "الخط اللي طلبته بالظبط"
+          });
+        }
+
+        const waMsg = `أهلاً Ammar Studio 👋، استخدمت مساعد الذكاء الاصطناعي في موقعكم:\n• اسم البراند: ${brandInput}\n• الطلب: ${query}\n• الخطوط المقترحة: ${suggestedFonts.map(f => f.name).join(" / ")}`;
+
+        resultEl.innerHTML = `
+          <div class="flex items-start gap-3 pb-4 border-b border-white/10">
+            <div class="w-10 h-10 rounded-2xl bg-accent text-bgDark font-black grid place-items-center text-xl shrink-0">🤖</div>
+            <div class="flex-1">
+              <span class="text-xs text-accent font-extrabold block mb-1">اقتراح Ammar Studio:</span>
+              <p class="text-white text-sm sm:text-base font-bold leading-relaxed">${matched.reply}</p>
+              <p class="text-textMuted text-xs sm:text-sm mt-1.5"><span class="text-accent2 font-bold">💡 فكرة التنفيذ:</span> ${matched.concept}</p>
+            </div>
+          </div>
+
+          <div class="my-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-textMuted">🎨 باليت الألوان المقترحة:</span>
+              <div class="flex gap-2">
+                ${matched.colors.map(c => `<span class="w-7 h-7 rounded-full border border-white/25 shadow inline-block" style="background:${c}" title="${c}"></span>`).join('')}
+              </div>
+            </div>
+            <span class="text-xs text-textMuted">معاينة حية لـ: <b class="text-white">${escapeHtml(brandInput)}</b></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+            ${suggestedFonts.map(f => `
+              <div class="bg-cardDark border border-white/10 rounded-xl p-3.5">
+                <div class="flex justify-between items-center text-[11px] text-accent mb-1.5">
+                  <span class="font-extrabold">${f.name}</span>
+                  <span class="text-textMuted">${f.note}</span>
+                </div>
+                <div class="text-xl sm:text-2xl text-white py-1 truncate" style="font-family:${f.family}">
+                  ${escapeHtml(brandInput)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs text-textMuted">عجبك التصور والخطوط؟ ابعتهم لينا بضغطة واحدة ونبدأ فوراً!</span>
+            <button type="button" onclick="openWhatsAppChat(\`${waMsg.replace(/`/g, "'")}\`)"
+               class="w-full sm:w-auto bg-[#25d366] hover:bg-[#20bd5a] text-bgDark font-extrabold px-6 py-3 rounded-xl text-sm transition shadow-lg shadow-[#25d366]/20 flex items-center justify-center gap-2 cursor-pointer">
+              <span>ابعت التصور والخطوط على واتساب</span>
+              <span>💬</span>
+            </button>
+          </div>
+        `;
+      }, 350);
+    }
+
+    runAiAssistant();
+
+    /* =========================================================
+       7. SHOWCASE PORTFOLIO & DESIGNS GALLERY (18 WORKS)
+    ========================================================== */
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 1,
+        cat: "web",
+        catLabel: "موقع وتطبيقات ألعاب",
+        title: "GAME VAULT — منصة 16 لعبة",
+        desc: "نموذج لموقع ألعاب وتطبيقات ويب تفاعلية — أضف رابط المشروع الفعلي بعد التأكد من عمله.",
+        liveUrl: "https://special-winner3.vercel.app/",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-700 to-fuchsia-700 p-4 flex flex-col justify-between relative overflow-hidden border border-fuchsia-300/40">
+            <div class="flex justify-between items-center">
+              <span class="bg-emerald-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow">LIVE SITE 🌐</span>
+              <span class="text-2xl">🎮</span>
+            </div>
+            <div class="text-center my-auto">
+              <div class="font-lalezar text-3xl text-white drop-shadow tracking-wider">GAME VAULT</div>
+              <div class="text-[11px] text-amber-200 font-bold mt-1">16+ Mini Games & Web Apps</div>
+            </div>
+            <div class="flex gap-1.5 justify-center">
+              <span class="w-8 h-1.5 rounded-full bg-amber-300"></span>
+              <span class="w-3 h-1.5 rounded-full bg-white/50"></span>
+            </div>
+          </div>`
+      },
+      {
+        id: 2,
+        cat: "logo",
+        catLabel: "لوجو وهوية بصرية",
+        title: "هوية كافيه ومحمصة «بنّ المزاج»",
+        desc: "لوجو عربي بخط ريم كوفي مع ألوان القهوة الذهبية وتطبيق على الأكواب.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-amber-900 via-yellow-800 to-orange-900 p-4 flex flex-col items-center justify-center border border-amber-300/40">
+            <div class="w-16 h-16 rounded-full border-2 border-amber-300 flex items-center justify-center bg-amber-950/70 mb-2 shadow-lg"><span class="text-3xl">☕</span></div>
+            <div style="font-family:'Reem Kufi',sans-serif" class="text-2xl font-bold text-amber-200">بُنّ المزاج</div>
+            <div class="text-[10px] tracking-[0.2em] text-amber-100/90 uppercase mt-0.5 font-bold">SPECIALTY COFFEE</div>
+          </div>`
+      },
+      {
+        id: 3,
+        cat: "social",
+        catLabel: "تصميم سوشيال ميديا",
+        title: "حملة إعلانية — براند ملابس URBAN",
+        desc: "بوست سوشيال ميديا ديناميكي بدمج الألوان النارية والخطوط العريضة.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-tr from-slate-900 via-orange-700 to-amber-500 p-4 flex flex-col justify-between border border-amber-300/40">
+            <div class="flex justify-between items-start">
+              <span class="bg-white text-orange-700 font-black text-[10px] px-2.5 py-0.5 rounded-full">NEW DROP 🔥</span>
+              <span class="bg-black/40 text-amber-200 font-mono text-xs px-2 py-0.5 rounded font-bold">50% OFF</span>
+            </div>
+            <div>
+              <div style="font-family:'Changa',sans-serif" class="text-2xl font-extrabold text-white leading-none">كولكشن الشتاء</div>
+              <div class="font-black text-amber-200 text-lg tracking-wider">URBAN STREET</div>
+            </div>
+            <div class="flex justify-between items-center text-[10px] text-white font-bold border-t border-white/25 pt-1.5">
+              <span>شحن لكل المحافظات</span>
+              <span class="bg-slate-950 text-amber-300 px-2.5 py-0.5 rounded-full font-extrabold">اطلب الآن</span>
+            </div>
+          </div>`
+      },
+      {
+        id: 4,
+        cat: "print",
+        catLabel: "منيو إلكتروني ومطبوع",
+        title: "منيو مطعم «سماش برجر» QR",
+        desc: "تصميم منيو شهي بألوان تفتح النفس وتقسيم واضح للوجبات.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-rose-700 via-red-600 to-amber-600 p-4 flex flex-col justify-between border border-amber-300/40">
+            <div class="flex items-center justify-between">
+              <span class="font-lalezar text-xl text-white">🍔 سماش برجر</span>
+              <span class="bg-amber-300 text-red-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">QR MENU</span>
+            </div>
+            <div class="space-y-1.5 text-xs bg-black/40 p-2.5 rounded-xl border border-white/15">
+              <div class="flex justify-between text-white font-bold"><span>دبل تشيز سماش</span><span class="text-amber-300">١٤٥ ج</span></div>
+              <div class="flex justify-between text-white font-bold"><span>تريبل بيكون فاير</span><span class="text-amber-300">١٨٥ ج</span></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 5,
+        cat: "web",
+        catLabel: "موقع وتطبيق ويب",
+        title: "موقع «TITAN GYM» الرياضي",
+        desc: "موقع لحجز الاشتراكات وجدول الحصص التدريبية.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-emerald-800 via-teal-700 to-cyan-700 p-4 flex flex-col justify-between border border-emerald-300/40">
+            <div class="flex justify-between items-center">
+              <span class="font-black text-white tracking-wider text-sm">TITAN GYM 💪</span>
+              <span class="text-[10px] bg-white text-teal-900 font-black px-2 py-0.5 rounded-full">24/7 OPEN</span>
+            </div>
+            <div>
+              <div class="font-lalezar text-2xl text-white">ابدأ فورمتك الصح</div>
+              <div class="text-[11px] text-emerald-100 font-bold">باقات شهرية • تدريب شخصي</div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+              <div class="bg-black/35 p-1.5 rounded-lg text-white font-bold">شهر ٤٠٠ج</div>
+              <div class="bg-amber-300 text-slate-950 p-1.5 rounded-lg font-black">٣ شهور ٩٩٩ج</div>
+              <div class="bg-black/35 p-1.5 rounded-lg text-white font-bold">سنة ٢٩٠٠ج</div>
+            </div>
+          </div>`
+      },
+      {
+        id: 6,
+        cat: "logo",
+        catLabel: "لوجو وهوية بصرية",
+        title: "لوجو «أكاديمية التفوق» التعليمية",
+        desc: "شعار عصري يجمع بين الكتاب والتكنولوجيا بألوان الأزرق الملكي.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-blue-700 via-indigo-700 to-cyan-600 p-4 flex flex-col items-center justify-center border border-cyan-300/40">
+            <div class="w-14 h-14 rounded-2xl bg-white grid place-items-center text-blue-700 text-2xl font-black mb-2 shadow-xl">🎓</div>
+            <div style="font-family:'Cairo',sans-serif" class="text-xl font-black text-white">أكاديمية التفوق</div>
+            <div class="text-[11px] text-cyan-100 font-bold mt-0.5">منصة التعليم الذكي للثانوية</div>
+          </div>`
+      },
+      {
+        id: 7,
+        cat: "social",
+        catLabel: "تصميم سوشيال ميديا",
+        title: "بوست عروض «عيادة د. نور للأسنان»",
+        desc: "تصميم طبي مبهج ومريح للعين يعرض خدمات تجميل الأسنان.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-cyan-600 via-sky-600 to-teal-600 p-4 flex flex-col justify-between border border-white/30">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-white">🦷 عيادة د. نور</span>
+              <span class="bg-amber-300 text-sky-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">كشف مجاني</span>
+            </div>
+            <div class="my-auto">
+              <div style="font-family:'El Messiri',sans-serif" class="text-2xl font-bold text-white">ابتسامتك تستحق الأفضل</div>
+              <p class="text-[11px] text-cyan-50 font-bold mt-1">تبييض بالليزر • زراعة • تقويم</p>
+            </div>
+          </div>`
+      },
+      {
+        id: 8,
+        cat: "print",
+        catLabel: "مطبوعات وكروت شخصية",
+        title: "كارت شخصي VIP — شركة عقارات",
+        desc: "تصميم كارت بيزنس أسود وذهبي ملكي مع QR كود.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-zinc-900 via-neutral-800 to-amber-800 p-4 flex flex-col justify-between border border-amber-400/50">
+            <div class="flex justify-between items-start">
+              <div>
+                <div style="font-family:'Amiri',serif" class="text-xl font-bold text-amber-300">النخبة للتطوير العقاري</div>
+                <div class="text-[10px] text-amber-100/80 font-bold">EL-NOKHBA REAL ESTATE</div>
+              </div>
+              <div class="w-9 h-9 rounded-lg bg-amber-300 text-zinc-950 grid place-items-center text-xs font-black">QR</div>
+            </div>
+            <div class="border-t border-amber-300/30 pt-2 flex justify-between items-end text-[10px] text-white font-bold">
+              <span>م. أحمد محمود</span>
+              <span class="text-amber-300 font-mono">VIP CARD</span>
+            </div>
+          </div>`
+      },
+      {
+        id: 9,
+        cat: "web",
+        catLabel: "متجر إلكتروني",
+        title: "متجر «VELVET» للعطور والهدايا",
+        desc: "متجر إلكتروني متكامل بسلة مشتريات وطلب مباشر عبر واتساب.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-pink-700 via-fuchsia-800 to-purple-800 p-4 flex flex-col justify-between border border-pink-300/40">
+            <div class="flex justify-between items-center">
+              <span class="font-serif italic text-lg text-amber-200 font-bold">Velvet Scents</span>
+              <span class="text-lg">🛍️</span>
+            </div>
+            <div class="text-center">
+              <div style="font-family:'El Messiri',sans-serif" class="text-xl font-bold text-white">عطور فرنسية وشرقية أصلية</div>
+              <span class="inline-block mt-2 bg-amber-300 text-purple-950 text-[11px] font-black px-3.5 py-1 rounded-full">تسوق المجموعة</span>
+            </div>
+          </div>`
+      },
+      {
+        id: 10,
+        cat: "logo",
+        catLabel: "لوجو وهوية بصرية",
+        title: "لوجو «عصيركو» للعصائر الطبيعية",
+        desc: "شعار مبهج بخط مرحي وألوان الفواكه الطازجة.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 p-4 flex flex-col items-center justify-center text-white border border-yellow-200/40">
+            <div class="text-4xl mb-1">🍹</div>
+            <div style="font-family:'Marhey',cursive" class="text-3xl font-bold">عصيركو</div>
+            <div class="text-[11px] bg-black/30 px-3 py-0.5 rounded-full mt-1 font-bold">١٠٠٪ طبيعي وفريش</div>
+          </div>`
+      },
+      {
+        id: 11,
+        cat: "social",
+        catLabel: "تصميم سوشيال ميديا",
+        title: "إعلان «تيك ستور» للهواتف والإكسسوار",
+        desc: "تصميم تكنولوجي حديث لعرض أحدث الموبايلات والسماعات.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-blue-800 via-indigo-700 to-violet-700 p-4 flex flex-col justify-between border border-cyan-300/40">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-black text-amber-300">TECH STORE ⚡</span>
+              <span class="bg-emerald-400 text-slate-950 text-[10px] px-2.5 py-0.5 rounded-full font-black">قسط بدون فوائد</span>
+            </div>
+            <div>
+              <div style="font-family:'Readex Pro',sans-serif" class="text-xl font-bold text-white">أحدث الموبايلات الأصلية</div>
+              <div class="text-xs text-cyan-100 font-bold mt-0.5">ضمان رسمي + هدايا قيمة</div>
+            </div>
+          </div>`
+      },
+      {
+        id: 12,
+        cat: "print",
+        catLabel: "بانرات ومطبوعات",
+        title: "بانر واجهة محل «مخبز وحلواني الشام»",
+        desc: "تصميم يافطة وبانر كبير بجودة طباعة عالية وألوان دافئة.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-r from-amber-700 via-orange-700 to-yellow-700 p-4 flex flex-col items-center justify-center border-2 border-amber-200/50 text-center">
+            <span class="text-2xl mb-1">🥐</span>
+            <div style="font-family:'Aref Ruqaa',serif" class="text-3xl font-bold text-amber-100">مخبز وحلواني الشام</div>
+            <div class="text-[11px] text-white font-bold mt-1 bg-black/25 px-3 py-0.5 rounded-full">شرقي • غربي • تورت ومناسبات</div>
+          </div>`
+      },
+      {
+        id: 13,
+        cat: "social",
+        catLabel: "تصميم سوشيال ميديا",
+        title: "بوست عروض «الجمعة البيضاء» للمتاجر",
+        desc: "تصميم إعلاني خاطف للأنظار لمضاعفة التفاعل والطلبات.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-purple-700 via-pink-600 to-amber-500 p-4 flex flex-col justify-between border border-white/30">
+            <div class="flex justify-between items-center">
+              <span class="bg-black text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-full">MEGA SALE 💥</span>
+              <span class="text-white font-black text-sm">خصم ٧٠٪</span>
+            </div>
+            <div class="text-center">
+              <div style="font-family:'Baloo Bhaijaan 2',cursive" class="text-3xl font-extrabold text-white">عروض ما تتفوتش!</div>
+            </div>
+            <div class="text-center"><span class="bg-white text-purple-900 text-[10px] font-black px-3 py-1 rounded-full">اطلب دلوقتي</span></div>
+          </div>`
+      },
+      {
+        id: 14,
+        cat: "logo",
+        catLabel: "لوجو وهوية بصرية",
+        title: "لوجو «أوتو كير» لخدمات السيارات",
+        desc: "شعار هندسي حاد بخط كوفام وألوان الأحمر الناري.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-slate-800 via-red-800 to-rose-700 p-4 flex flex-col items-center justify-center border border-rose-300/35">
+            <div class="text-3xl mb-1">🏎️</div>
+            <div style="font-family:'Kufam',sans-serif" class="text-2xl font-extrabold text-white">أوتو كير برو</div>
+            <div class="text-[10px] text-amber-300 font-mono tracking-widest mt-1">CAR CARE & DETAILING</div>
+          </div>`
+      },
+      {
+        id: 15,
+        cat: "web",
+        catLabel: "صفحة هبوط مدرس",
+        title: "منصة «مستر كريم» للغة الإنجليزية",
+        desc: "صفحة تعريفية للمدرس بمواعيد السناتر والأونلاين وزرار حجز.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-sky-700 via-blue-700 to-indigo-800 p-4 flex flex-col justify-between border border-sky-300/40">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-black text-amber-300">MR. KARIM 🇬🇧</span>
+              <span class="bg-emerald-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">ثانوية عامة</span>
+            </div>
+            <div>
+              <div style="font-family:'Cairo',sans-serif" class="text-xl font-black text-white">اقفل الإنجليزي بسهولة</div>
+              <div class="text-[11px] text-sky-100 mt-0.5">مذكرات PDF • امتحانات أسبوعية</div>
+            </div>
+          </div>`
+      },
+      {
+        id: 16,
+        cat: "print",
+        catLabel: "تغليف واستيكرات",
+        title: "تصميم علب واستيكرات «سويت بوكس»",
+        desc: "تصميم تغليف مبهج لمشاريع الحلويات المنزلية والهدايا.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-pink-500 via-rose-500 to-amber-400 p-4 flex flex-col items-center justify-center text-center border border-white/40">
+            <span class="text-3xl mb-1">🧁</span>
+            <div style="font-family:'Lemonada',cursive" class="text-2xl font-bold text-white">سويت بوكس</div>
+            <div class="text-[11px] text-white font-bold mt-1 bg-black/20 px-3 py-0.5 rounded-full">صُنع بحب لأحلى المناسبات</div>
+          </div>`
+      },
+      {
+        id: 17,
+        cat: "logo",
+        catLabel: "لوجو وهوية بصرية",
+        title: "هوية «بيور سكين» لمستحضرات التجميل",
+        desc: "تصميم ناعم وأنيق بألوان الأخضر الزمردي والذهبي.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-br from-emerald-700 via-teal-600 to-lime-600 p-4 flex flex-col items-center justify-center border border-emerald-200/40">
+            <span class="text-3xl mb-1">🌿</span>
+            <div style="font-family:'Playfair Display',serif" class="text-2xl font-bold text-white italic">Pure Skin</div>
+            <div class="text-[11px] text-emerald-50 font-bold mt-0.5">منتجات عناية طبيعية ١٠٠٪</div>
+          </div>`
+      },
+      {
+        id: 18,
+        cat: "social",
+        catLabel: "تصميم سوشيال ميديا",
+        title: "تصميم ستوري إنستجرام «كافيه روف»",
+        desc: "تصميم ستوري تفاعلي لعرض المشروبات الصيفية وسهرات الويك إند.",
+        renderVisual: () => `
+          <div class="h-44 rounded-xl bg-gradient-to-tr from-violet-700 via-indigo-600 to-cyan-500 p-4 flex flex-col justify-between border border-cyan-200/40">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-black text-white">ROOF LOUNGE 🌙</span>
+              <span class="bg-amber-300 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">WEEKEND</span>
+            </div>
+            <div class="text-center">
+              <div style="font-family:'Lalezar',cursive" class="text-2xl text-white">أحلى قعدة ومشروبات فريش</div>
+            </div>
+          </div>`
+      }
+    ];
+
+    function renderPortfolio(filter = "all") {
+      const items = filter === "all" ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(i => i.cat === filter);
+      document.getElementById("portfolio-grid").innerHTML = items.map(item => `
+        <div class="card-base rounded-2xl p-4 flex flex-col justify-between group cursor-pointer" onclick="openDesignModal(${item.id})">
+          <div>
+            <div class="relative overflow-hidden rounded-xl mb-3">
+              ${item.renderVisual()}
+              <div class="absolute inset-0 bg-bgDark/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <span class="bg-accent text-bgDark font-extrabold text-xs px-4 py-2 rounded-full shadow-lg">معاينة وطلب 🔍</span>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold text-accent">${item.catLabel}</span>
+            <h3 class="font-lalezar text-xl text-white mt-0.5 group-hover:text-accent transition">${item.title}</h3>
+            <p class="text-textMuted text-xs mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            ${item.liveUrl
+              ? `<a href="${item.liveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-xs font-extrabold text-accent2 hover:underline flex items-center gap-1"><span>فتح الموقع اللايف</span><span>↗</span></a>`
+              : `<button type="button" class="text-xs font-bold text-textMuted group-hover:text-white cursor-pointer">تكبير النموذج</button>`
+            }
+            <button type="button"
+               onclick="event.stopPropagation(); openWhatsAppChat('أهلاً Ammar Studio، عجبني نموذج (${item.title}) في معرض أعمالكم وعايز أعمل حاجة زيه!')"
+               class="text-xs bg-[#25d366]/15 hover:bg-[#25d366] text-[#25d366] hover:text-bgDark font-extrabold px-3 py-1.5 rounded-full transition cursor-pointer">
+              اطلب زيه 💬
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPortfolio(cat, btnEl) {
+      playClickSound();
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.remove("bg-accent", "text-bgDark", "font-extrabold");
+        b.classList.add("bg-cardDark", "text-textMuted", "font-bold");
+      });
+      btnEl.classList.remove("bg-cardDark", "text-textMuted", "font-bold");
+      btnEl.classList.add("bg-accent", "text-bgDark", "font-extrabold");
+      renderPortfolio(cat);
+    }
+
+    function openDesignModal(id) {
+      playClickSound(660);
+      const item = PORTFOLIO_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById("modal-visual").innerHTML = item.renderVisual();
+      document.getElementById("modal-cat").textContent = item.catLabel;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-desc").textContent = item.desc;
+      document.getElementById("modal-wa-btn").onclick = () => {
+        openWhatsAppChat(`أهلاً Ammar Studio، عجبني نموذج (${item.title}) وعايز أطلب تصميم مشابه لبيزنسي.`);
+      };
+      document.getElementById("design-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      playClickSound(500);
+      document.getElementById("design-modal").classList.add("hidden");
+    }
+
+    renderPortfolio("all");
+
+    /* =========================================================
+       8. CONTACT FORM TO WHATSAPP
+    ========================================================== */
+    function sendContactWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value.trim();
+      const phone = document.getElementById("contact-phone").value.trim();
+      const service = document.getElementById("contact-service").value;
+      const msg = document.getElementById("contact-msg").value.trim();
+
+      const fullText = `أهلاً Ammar Studio 👋\nبيانات العميل:\n• الاسم: ${name}\n• رقم التليفون: ${phone}\n• الخدمة / العرض المطلوب: ${service}${msg ? `\n• تفاصيل إضافية: ${msg}` : ''}`;
+      openWhatsAppChat(fullText);
+    }
+  </script>
+</body>
+</html>
